@@ -64,13 +64,18 @@ db.version(3).stores({
   archive: '&receiptRef, key, date, source'
 });
 
+
+
 db.version(4).stores({
   subscribers: 'key, aptKey, bldKey, nameNormalized, inRoute, gov, region, route, sector, blk, bld, apt, sub, dueAmount, count, prevReading, months, status',
   movements: '++id, [key+period], key, period, type, source, aptKey, receiptRef, status, date, printed',
   meta: 'key',
   profile: '&empId',
-  archive: '&receiptRef, key, date, source'
+  archive: '&receiptRef, key, date, source',
+  directory: 'key, nameNormalized, gov, region, route, sector, blk, bld, apt, sub, cat'  // ⬅️ جديد
 }).upgrade(tx => migrateV4(tx));
+
+
 
 /** Migration من V3 إلى V4 (مُصدَّرة للاختبار) */
 export async function migrateV4(tx) {
