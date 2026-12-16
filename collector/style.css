@@ -1,0 +1,672 @@
+/* ============================================================
+   style.css - V3
+   الثيمات الستة + تباين مضمون + تنسيقات جديدة
+============================================================ */
+
+/* ============================================================
+   1. الثيمات (6 أوضاع)
+============================================================ */
+:root,
+body[data-theme="light"] {
+  --bg: #f4f7fa;
+  --card: #ffffff;
+  --ink: #0f2438;
+  --mute: #4a5f70;
+  --line: #d6e0e8;
+  --primary: #7c3aed;
+  --primary-ink: #ffffff;
+  --success: #0d9668;
+  --success-ink: #ffffff;
+  --danger: #d63a3a;
+  --danger-ink: #ffffff;
+  --warning: #d97706;
+  --warning-ink: #ffffff;
+  --paid-bg: #f0f2f5;
+  --paid-ink: #8a99a8;
+  --shadow: rgba(0,0,0,0.08);
+}
+
+body[data-theme="dark"] {
+  --bg: #0a1722;
+  --card: #1a2f42;
+  --ink: #e7eff5;
+  --mute: #a8bccb;
+  --line: #2a4257;
+  --primary: #a78bfa;
+  --primary-ink: #0a1722;
+  --success: #34d399;
+  --success-ink: #0a1722;
+  --danger: #f87171;
+  --danger-ink: #0a1722;
+  --warning: #fbbf24;
+  --warning-ink: #0a1722;
+  --paid-bg: #142433;
+  --paid-ink: #6b8299;
+  --shadow: rgba(0,0,0,0.4);
+}
+
+body[data-theme="desert"] {
+  --bg: #fdf6ec;
+  --card: #fffaf0;
+  --ink: #3b2a1a;
+  --mute: #6b5540;
+  --line: #e6d3b8;
+  --primary: #c2620a;
+  --primary-ink: #ffffff;
+  --success: #15803d;
+  --success-ink: #ffffff;
+  --danger: #b91c1c;
+  --danger-ink: #ffffff;
+  --warning: #a16207;
+  --warning-ink: #ffffff;
+  --paid-bg: #f5ead5;
+  --paid-ink: #8a6f52;
+  --shadow: rgba(59,42,26,0.1);
+}
+
+body[data-theme="highcontrast"] {
+  --bg: #000000;
+  --card: #111111;
+  --ink: #ffffff;
+  --mute: #cccccc;
+  --line: #333333;
+  --primary: #b388ff;
+  --primary-ink: #000000;
+  --success: #4ade80;
+  --success-ink: #000000;
+  --danger: #ff6b6b;
+  --danger-ink: #000000;
+  --warning: #fbbf24;
+  --warning-ink: #000000;
+  --paid-bg: #1a1a1a;
+  --paid-ink: #888888;
+  --shadow: rgba(255,255,255,0.1);
+}
+
+/* 🟢 أخضر */
+body[data-theme="green"] {
+  --bg: #eefaf0;
+  --card: #ffffff;
+  --ink: #0a3d1f;
+  --mute: #3d6b4f;
+  --line: #c8e6d0;
+  --primary: #0d9668;
+  --primary-ink: #ffffff;
+  --success: #15803d;
+  --success-ink: #ffffff;
+  --danger: #dc2626;
+  --danger-ink: #ffffff;
+  --warning: #ca8a04;
+  --warning-ink: #ffffff;
+  --paid-bg: #e0f2e6;
+  --paid-ink: #6b8f78;
+  --shadow: rgba(10,61,31,0.08);
+}
+
+/* 🟠 برتقالي */
+body[data-theme="orange"] {
+  --bg: #fff7ed;
+  --card: #ffffff;
+  --ink: #3b1e0a;
+  --mute: #7a4a1f;
+  --line: #f5d6b3;
+  --primary: #ea580c;
+  --primary-ink: #ffffff;
+  --success: #15803d;
+  --success-ink: #ffffff;
+  --danger: #b91c1c;
+  --danger-ink: #ffffff;
+  --warning: #a16207;
+  --warning-ink: #ffffff;
+  --paid-bg: #fdebd8;
+  --paid-ink: #a67c52;
+  --shadow: rgba(59,30,10,0.08);
+}
+
+/* ============================================================
+   2. الأساسيات
+============================================================ */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', Tahoma, sans-serif;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  min-height: 100dvh;
+  overflow-x: hidden;
+  transition: background 0.25s, color 0.25s;
+  direction: rtl;
+}
+
+/* ============================================================
+   3. الهيدر
+============================================================ */
+.top {
+  background: var(--card);
+  border-bottom: 2px solid var(--line);
+  padding: 10px 15px;
+  position: sticky;
+  top: 0;
+  z-index: 60;
+}
+.top-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 640px;
+  margin: 0 auto;
+  gap: 8px;
+}
+.top-start { display: flex; gap: 8px; align-items: center; }
+.top-center { display: flex; align-items: center; gap: 10px; flex: 1; justify-content: center; }
+.top-center svg { width: 32px; height: 32px; }
+.top h1 { font-size: 16px; font-weight: 800; color: var(--ink); }
+.top p { font-size: 11px; color: var(--mute); }
+.top-end { display: flex; gap: 8px; align-items: center; }
+
+.ico {
+  background: var(--bg);
+  border: 1px solid var(--line);
+  color: var(--ink);
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  transition: background 0.2s;
+}
+.ico:hover { background: var(--line); }
+
+.pill {
+  background: var(--bg);
+  border: 1px solid var(--line);
+  color: var(--ink);
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+/* ============================================================
+   4. القائمة المنسدلة (Main + Submenu)
+============================================================ */
+.menu {
+  position: absolute;
+  top: 60px;
+  left: 15px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 8px;
+  box-shadow: 0 10px 25px var(--shadow);
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 200px;
+}
+.menu[hidden] { display: none; }
+.menu button,
+.menu .menu-item {
+  background: none;
+  border: none;
+  text-align: right;
+  padding: 10px 12px;
+  font: inherit;
+  color: var(--ink);
+  border-radius: 8px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  font-size: 14px;
+  font-weight: 600;
+}
+.menu button:hover,
+.menu .menu-item:hover { background: var(--bg); }
+
+/* Submenu (المظهر) */
+.submenu-wrap { position: relative; }
+.submenu-wrap .submenu {
+  display: none;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 6px;
+  margin-top: 4px;
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+.submenu-wrap.open .submenu { display: flex; flex-direction: column; gap: 2px; }
+.submenu button {
+  font-size: 13px;
+  padding: 8px 10px;
+  border-right: 3px solid transparent;
+}
+.submenu button.active {
+  background: var(--bg);
+  border-right-color: var(--primary);
+  font-weight: 800;
+}
+
+/* ============================================================
+   5. الحاويات والبطاقات
+============================================================ */
+main {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 15px;
+  padding-bottom: 90px;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 15px;
+  margin-bottom: 15px;
+  color: var(--ink);
+}
+
+/* بطاقة مسدَّدة (باهتة) */
+.card.paid {
+  background: var(--paid-bg);
+  color: var(--paid-ink);
+  opacity: 0.75;
+}
+.card.paid .paid-badge {
+  display: inline-block;
+  background: var(--success);
+  color: var(--success-ink);
+  padding: 2px 8px;
+  border-radius: 10px;
+  font-size: 11px;
+  font-weight: 800;
+  margin-right: 6px;
+}
+
+/* ============================================================
+   6. الأزرار العامة
+============================================================ */
+button {
+  font-family: inherit;
+}
+.btn {
+  padding: 10px 14px;
+  border: none;
+  border-radius: 8px;
+  font-weight: 800;
+  cursor: pointer;
+  font-size: 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  justify-content: center;
+  transition: opacity 0.2s;
+}
+.btn:hover { opacity: 0.9; }
+.btn-primary { background: var(--primary); color: var(--primary-ink); }
+.btn-success { background: var(--success); color: var(--success-ink); }
+.btn-danger { background: var(--danger); color: var(--danger-ink); }
+.btn-warning { background: var(--warning); color: var(--warning-ink); }
+.btn-ghost {
+  background: transparent;
+  color: var(--ink);
+  border: 1px solid var(--line);
+}
+
+/* ============================================================
+   7. الشريط السفلي (Tabs)
+============================================================ */
+.tabs {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: var(--card);
+  display: flex;
+  border-top: 1px solid var(--line);
+  padding-bottom: env(safe-area-inset-bottom);
+  z-index: 50;
+}
+.tabs button {
+  flex: 1;
+  background: none;
+  border: none;
+  padding: 12px;
+  font: inherit;
+  color: var(--mute);
+  font-weight: 700;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  cursor: pointer;
+  font-size: 13px;
+}
+.tabs button.on {
+  color: var(--primary);
+  border-top: 3px solid var(--primary);
+}
+
+/* ============================================================
+   8. صفحة البحث
+============================================================ */
+.search-filters {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.search-filters .row {
+  display: flex;
+  gap: 10px;
+}
+.search-filters .row > * { flex: 1; }
+.search-filters label {
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--mute);
+  display: block;
+  margin-bottom: 4px;
+}
+.search-filters select,
+.search-filters input {
+  width: 100%;
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--ink);
+  font-size: 14px;
+  font-family: inherit;
+}
+.search-filters select:focus,
+.search-filters input:focus {
+  outline: none;
+  border-color: var(--primary);
+}
+
+.search-mode {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.search-mode button {
+  flex: 1;
+  padding: 8px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--ink);
+  font-weight: 700;
+  cursor: pointer;
+  font-size: 13px;
+}
+.search-mode button.on {
+  background: var(--primary);
+  color: var(--primary-ink);
+  border-color: var(--primary);
+}
+
+/* ============================================================
+   9. زر الإخطار (🔔)
+============================================================ */
+.btn-notify {
+  background: var(--warning);
+  color: var(--warning-ink);
+  border: none;
+  padding: 6px 10px;
+  border-radius: 8px;
+  font-weight: 800;
+  cursor: pointer;
+  font-size: 12px;
+}
+
+/* ============================================================
+   10. Modal / Dialog
+============================================================ */
+dialog {
+  border: none;
+  border-radius: 14px;
+  background: var(--card);
+  color: var(--ink);
+  padding: 20px;
+  max-width: 400px;
+  width: 92vw;
+  box-shadow: 0 20px 50px var(--shadow);
+}
+dialog::backdrop {
+  background: rgba(0,0,0,0.5);
+}
+dialog h3 {
+  margin-bottom: 12px;
+  color: var(--ink);
+}
+dialog p { color: var(--mute); margin-bottom: 10px; }
+dialog input,
+dialog textarea {
+  width: 100%;
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 14px;
+  text-align: center;
+}
+
+/* ============================================================
+   11. الإيصال + الطباعة
+============================================================ */
+.receipt {
+  font-family: Tahoma, sans-serif;
+  text-align: center;
+  padding: 10px;
+  color: var(--ink);
+  direction: rtl;
+}
+.receipt h2 { margin-bottom: 10px; color: var(--ink); }
+.receipt table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 15px;
+  font-size: 14px;
+}
+.receipt th,
+.receipt td {
+  border: 1px solid var(--line);
+  padding: 8px;
+  color: var(--ink);
+}
+.receipt th {
+  background: var(--bg);
+  font-weight: 800;
+}
+.receipt .total-row {
+  font-weight: 800;
+  background: var(--bg);
+}
+
+/* iframe المخفي للطباعة */
+#printFrame {
+  position: fixed;
+  left: -9999px;
+  top: -9999px;
+  width: 0;
+  height: 0;
+  border: none;
+}
+
+/* ============================================================
+   12. الإخطار (نص جاهز)
+============================================================ */
+.notify-text {
+  background: var(--bg);
+  border: 1px dashed var(--line);
+  border-radius: 8px;
+  padding: 12px;
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--ink);
+  text-align: right;
+  margin: 10px 0;
+  white-space: pre-wrap;
+}
+
+/* ============================================================
+   13. Toast (رسائل سريعة)
+============================================================ */
+#toast {
+  position: fixed;
+  bottom: 90px;
+  left: 50%;
+  transform: translateX(-50%) translateY(20px);
+  background: var(--ink);
+  color: var(--bg);
+  padding: 10px 18px;
+  border-radius: 20px;
+  font-weight: 700;
+  font-size: 14px;
+  opacity: 0;
+  pointer-events: none;
+  transition: all 0.25s;
+  z-index: 200;
+}
+#toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* ============================================================
+   14. Tabs الأرشيف (داخل الصفحة)
+============================================================ */
+.arch-tabs {
+  display: flex;
+  gap: 0;
+  margin-bottom: 15px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--card);
+}
+.arch-tabs button {
+  flex: 1;
+  padding: 12px;
+  border: none;
+  background: none;
+  color: var(--mute);
+  font-weight: 800;
+  font-size: 14px;
+  cursor: pointer;
+  font-family: inherit;
+}
+.arch-tabs button.on {
+  background: var(--primary);
+  color: var(--primary-ink);
+}
+
+/* ============================================================
+   15. Placeholder للصفحات غير المبنية
+============================================================ */
+.placeholder {
+  text-align: center;
+  padding: 50px 20px;
+  color: var(--mute);
+}
+.placeholder .icon {
+  font-size: 48px;
+  margin-bottom: 15px;
+}
+.placeholder h2 {
+  color: var(--ink);
+  margin-bottom: 10px;
+  font-size: 18px;
+}
+
+/* ============================================================
+   16. تحسينات الاستجابة (Responsive)
+============================================================ */
+@media (max-width: 400px) {
+  .top h1 { font-size: 14px; }
+  .top p { font-size: 10px; }
+  .top-center svg { width: 26px; height: 26px; }
+  main { padding: 10px; }
+}
+
+/* ============================================================
+   17. إضافات V3.2 (الصفحات + مكوّنات app.js)
+============================================================ */
+.view { display: none; }
+.view.active { display: block; }
+
+.const-card { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; padding: 10px; cursor: default; user-select: none; }
+.chip { flex: 1 1 70px; background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 6px 8px; text-align: center; }
+.chip small { display: block; font-size: 10.5px; color: var(--mute); font-weight: 700; }
+.chip b { font-size: 14px; color: var(--ink); }
+
+.sel-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+.sel-grid label { font-size: 12px; font-weight: 800; display: block; margin-bottom: 3px; }
+.sel-grid select, .search-filters select {
+  width: 100%; padding: 9px; border-radius: 8px; border: 1px solid var(--line);
+  background: var(--bg); color: var(--ink); font-family: inherit; font-size: 14px;
+}
+.sel-grid select:disabled { opacity: .5; }
+
+.bld-card {
+  display: flex; justify-content: space-between; align-items: center; cursor: pointer;
+  background: var(--card); border: 1px solid var(--line); border-right: 5px solid var(--primary);
+  border-radius: 10px; padding: 12px; margin-bottom: 10px; color: var(--ink);
+}
+.bld-card b { font-size: 15px; }
+.bld-card .due { color: var(--danger); font-weight: 800; font-size: 15px; }
+
+.apt-card { padding: 10px; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.apt-main { display: flex; align-items: center; gap: 8px; min-width: 0; flex: 1; }
+.apt-main input[type=checkbox] { width: 18px; height: 18px; flex: none; }
+.apt-name { font-weight: 800; font-size: 14px; }
+.apt-sub { font-size: 12px; color: var(--mute); margin-top: 3px; }
+.apt-due { color: var(--danger); font-weight: 800; font-size: 12px; margin-top: 3px; }
+.card.paid .apt-due { color: var(--paid-ink); }
+.apt-actions { display: flex; gap: 5px; flex: none; flex-wrap: wrap; justify-content: flex-end; }
+.mini { border: none; padding: 7px 10px; border-radius: 8px; font-weight: 800; cursor: pointer; font-size: 12px; }
+.mini.pay { background: var(--warning); color: var(--warning-ink); }
+.mini.read { background: var(--primary); color: var(--primary-ink); }
+.mini.done { background: var(--success); color: var(--success-ink); }
+.mini.ghost { background: var(--bg); color: var(--ink); border: 1px solid var(--line); }
+
+.selection-bar {
+  position: fixed; bottom: 70px; left: 10px; right: 10px; z-index: 100; text-align: center;
+  background: var(--card); color: var(--ink); padding: 12px; border-radius: 12px;
+  box-shadow: 0 -4px 15px var(--shadow); border: 2px solid var(--primary);
+}
+.selection-bar .btn { width: 100%; margin-top: 8px; }
+
+.code-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; direction: ltr; margin-bottom: 10px; }
+.code-grid div { text-align: center; }
+.code-grid small { display: block; font-size: 10.5px; color: var(--mute); font-weight: 700; margin-top: 2px; direction: rtl; }
+.code-grid input { text-align: center; font-size: 17px; font-weight: 800; letter-spacing: 1px; }
+
+.row-title { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; }
+.row-title h3 { font-size: 15px; font-weight: 800; margin: 0; }
+.badge { display: inline-block; padding: 2px 8px; border-radius: 10px; font-size: 11px; font-weight: 800; background: var(--warning); color: var(--warning-ink); margin-right: 6px; }
+.badge.ok { background: var(--success); color: var(--success-ink); }
+.hl { outline: 2px solid var(--primary); }
+.empty { text-align: center; padding: 30px 15px; color: var(--mute); }
+.summary { background: var(--success); color: var(--success-ink); text-align: center; font-weight: 800; font-size: 18px; }
+.mv-tbl { width: 100%; border-collapse: collapse; font-size: 12px; margin-top: 8px; }
+.mv-tbl th, .mv-tbl td { border: 1px solid var(--line); padding: 4px; text-align: center; }
+.mv-tbl td.l { text-align: right; color: var(--mute); }
+details summary { cursor: pointer; font-weight: 800; font-size: 12px; margin-top: 8px; }
+.stack { display: flex; flex-direction: column; gap: 10px; }
+.stack .btn { width: 100%; }
+
+/* مساحة سفلية كافية كي لا يغطي الشريط السفلي/شريط التحديد آخر عنصر */
+main { padding-bottom: 190px; }
