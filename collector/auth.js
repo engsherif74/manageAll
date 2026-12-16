@@ -8,7 +8,9 @@ const CFG = {
   schema: 1,
   iter: 210000,
   salt: 'collect-app-v1',
-  dataPath: '../data/'
+  /*dataPath: '../data/'
+  */
+  dataPath: '/manageAll/data/'
 };
 
 const enc = new TextEncoder();
