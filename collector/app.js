@@ -315,7 +315,25 @@ async function renderHome() {
     <div><label>الشقة</label><select id="selApt" ${curBld ? '' : 'disabled'}>${optHtml(aptVals, state.apt, 'شقة', '-- كل الشقق --')}</select></div>
   </div></div>`;
 
-  if (curBld) {
+  
+
+
+  if (state.showAll) {
+    // ⬇️ وضع "إظهار الكل": كل العمارات مفتوحة (شققها تحتها)
+    html += `<div class="card" style="text-align:center;font-weight:800">إجمالي خط السير: <span style="color:var(--danger)">${fmtMoney(totalRouteDue)}</span></div>`;
+    html += bldList.map(b => {
+      const due = b.apts.reduce((s, a) => s + (Number(a.dueAmount) || 0), 0);
+      const apts = b.apts.sort((a, c) => (a.apt + a.sub).localeCompare(c.apt + c.sub));
+      return `<div class="card" style="margin-bottom:12px">
+        <div class="row-title">
+          <h3>عمارة ${b.bld} <span style="color:var(--danger);font-size:13px">(${fmtMoney(due)})</span></h3>
+          <span class="apt-sub">${apts.length} شقة</span>
+        </div>
+        ${apts.map(a => aptRowHome(a)).join('')}
+      </div>`;
+    }).join('');
+  } else if (curBld) {
+    // ⬇️ الوضع العادي: عمارة واحدة مفتوحة
     const apts = curBld.apts.filter(a => !state.apt || a.apt === state.apt)
       .sort((a, b) => (a.apt + a.sub).localeCompare(b.apt + b.sub));
     const totalDue = curBld.apts.reduce((s, a) => s + (Number(a.dueAmount) || 0), 0);
@@ -330,6 +348,7 @@ async function renderHome() {
       ${apts.map(a => aptRowHome(a)).join('')}
     </div>`;
   } else {
+    // ⬇️ الوضع العادي: قائمة عمارات
     html += `<div class="card" style="text-align:center;font-weight:800">إجمالي خط السير: <span style="color:var(--danger)">${fmtMoney(totalRouteDue)}</span></div>`;
     html += bldList.map((b, i) => {
       const due = b.apts.reduce((s, a) => s + (Number(a.dueAmount) || 0), 0);
@@ -338,6 +357,12 @@ async function renderHome() {
         <div class="due">${fmtMoney(due)}</div></div>`;
     }).join('');
   }
+
+
+
+
+
+
 
   view.innerHTML = html;
   bindHeaderEvents();
