@@ -1,4 +1,4 @@
-const CACHE_NAME = 'gas-v4-cache-v4';
+const CACHE_NAME = 'gas-v5-cache-v1';
 const ASSETS = [
   './',
   './index.html',
@@ -34,8 +34,6 @@ self.addEventListener('activate', (e) => {
 
 self.addEventListener('fetch', (e) => {
   const url = e.request.url;
-
-  // data/ → network-first
   if (url.includes('/data/')) {
     e.respondWith(
       fetch(e.request).then(res => {
@@ -46,8 +44,6 @@ self.addEventListener('fetch', (e) => {
     );
     return;
   }
-
-  // الباقي → cache-first
   e.respondWith(
     caches.match(e.request).then(cached => cached || fetch(e.request))
   );
