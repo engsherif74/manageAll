@@ -27,7 +27,7 @@ const state = {
   searchCode: Array(8).fill(''), searchBld: null, searchHighlight: '',
   ledgerTab: 'pay',
   lineOfRoute: null, govMap: {}, regionMap: {}, digitCfg: {},
-  routes: [], buttons: []
+  routes: [], buttons: [],
   showAll: false 
   
 };
