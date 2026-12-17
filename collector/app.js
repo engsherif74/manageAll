@@ -28,6 +28,8 @@ const state = {
   ledgerTab: 'pay',
   lineOfRoute: null, govMap: {}, regionMap: {}, digitCfg: {},
   routes: [], buttons: []
+  showAll: false 
+  
 };
 let currentTab = 'home';
 
@@ -200,7 +202,7 @@ async function loadRouteData() {
 
   state.buildings = {};
   subs.forEach(s => {
-    if (Number(s.dueAmount) <= 0) return;
+    
     const b = state.buildings[s.bldKey] || (state.buildings[s.bldKey] = {
       bldKey: s.bldKey, sector: s.sector, blk: s.blk, bld: s.bld, apts: []
     });
@@ -255,6 +257,7 @@ async function renderHome() {
   const subsInRegion = state.subscribers || [];
   const subsSubs = uniqSorted(subsInRegion.map(s => s.sub || '00'));
   const hasMultipleSubs = subsSubs.length > 1 || (subsSubs.length === 1 && subsSubs[0] !== '00');
+  
 
   let html = `<div class="card const-card" id="routeLabel" style="display:grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap:8px;">
     <div class="chip"><small>محافظة</small>
@@ -267,14 +270,33 @@ async function renderHome() {
     <div class="chip"><small>فرعي</small><b>00</b></div>`}
   </div>`;
 
-  const blds = Object.values(state.buildings);
+
+  // ⬇️ زر إظهار الكل / رجوع
+  html += `<div class="card" style="text-align:center;margin-bottom:10px">
+    <button id="btnToggleAll" class="btn ${state.showAll ? 'btn-warning' : 'btn-primary'}" style="width:100%">
+      ${state.showAll ? '⏪ رجوع (غير المسددين فقط)' : '👁️ إظهار الكل (مسدَّد + غير مسدد)'}
+    </button>
+  </div>`;
+
+  // ⬇️ فلترة البنايات حسب showAll
+  const blds = Object.values(state.buildings).map(b => ({
+    ...b,
+    apts: state.showAll ? b.apts : b.apts.filter(a => Number(a.dueAmount) > 0)
+  })).filter(b => b.apts.length > 0);
   const totalRouteDue = blds.reduce((s, b) => s + b.apts.reduce((x, a) => x + (Number(a.dueAmount) || 0), 0), 0);
+
+
 
   if (!blds.length) {
     view.innerHTML = html + `<div class="card empty">✅ لا توجد مديونيات في المنطقة المختارة</div>`;
     bindHeaderEvents();
+    const btnAll = $('btnToggleAll');
+    if (btnAll) btnAll.onclick = () => { state.showAll = !state.showAll; renderHome(); };
     return;
   }
+  
+  
+  
 
   const secs = uniqSorted(blds.map(b => b.sector));
   if (!secs.includes(state.sector)) { state.sector = secs[0]; state.blk = ''; state.bld = ''; state.apt = ''; }
@@ -336,9 +358,25 @@ function bindHeaderEvents() {
   if (inpSub) inpSub.oninput = (e) => { state.currentSub = e.target.value; };
 }
 
+
 function aptRowHome(a) {
   const due = Number(a.dueAmount) || 0;
+  const isPaid = due <= 0;
   const hasRead = state.readKeys.has(a.key);
+
+  // ⬇️ المسدَّد في وضع "إظهار الكل": الاسم + الموقع + badge فقط
+  if (isPaid && state.showAll) {
+    return `<div class="card apt-card paid" style="margin-bottom:8px">
+      <div class="apt-main">
+        <div style="min-width:0">
+          <div class="apt-name">${escapeHtml(a.name)} <span class="paid-badge">مسدَّد</span></div>
+          <div class="apt-sub">${escapeHtml(refOf(a, { withSector: true }))}</div>
+        </div>
+      </div>
+    </div>`;
+  }
+
+  // غير مسدد (عادي)
   return `<div class="card apt-card" style="margin-bottom:8px">
     <div class="apt-main">
       <input type="checkbox" class="chk-apt" data-key="${a.key}">
@@ -356,8 +394,20 @@ function aptRowHome(a) {
   </div>`;
 }
 
-function bindHomeEvents(curBld) {
+
+
+
+
+
+  
+  
+  function bindHomeEvents(curBld) {
+  const btnAll = $('btnToggleAll');
+  if (btnAll) btnAll.onclick = () => { state.showAll = !state.showAll; renderHome(); };
+
   const sel = (id, fn) => { const e = $(id); if (e) e.onchange = (ev) => { fn(ev.target.value); renderHome(); }; };
+  
+  
   sel('selSector', v => { state.sector = v; state.blk = ''; state.bld = ''; state.apt = ''; });
   sel('selBlk', v => { state.blk = v; state.bld = ''; state.apt = ''; });
   sel('selBld', v => { state.bld = v; state.apt = ''; });
